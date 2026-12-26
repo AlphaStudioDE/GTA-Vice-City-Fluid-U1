@@ -6,7 +6,8 @@ Vice City came closest to filling every refresh of the U1’s 45 Hz screen. Of t
 
 [Fluid U1](https://github.com/jarczakpawel/fluid-u1) · [Download developer kit](https://github.com/AlphaStudioDE/GTA-Vice-City-Fluid-U1/releases/tag/v0.1.0-lab) · [USB manifest](fluid-game.json)
 
-> **Developer preview.** This kit contains port changes, launcher source and packaging tools. You need a compatible ARM64 engine build and a Fluid Games portable adapter. Our U1 running Fluid 1.0.17 needed a separate test adapter. Copying this download to a flash drive alone will not launch the game.
+> **Hardware tested · Fluid Games integration in development**
+> We launched GTA Vice City on a physical Snapmaker U1 with the shared portable adapter. The public kit contains the launcher, patches and packaging tools. You still need a compatible ARM64 engine, the original game data and a Fluid build with the adapter and the matching `gtavc` profile. Stock Fluid 1.0.17 lacks this integration.
 
 ## Bring your own game
 
@@ -42,7 +43,22 @@ GTA Vice City/
     gamecontrollerdb.txt
 ~~~
 
-5. On a build with portable USB support, connect a controller and the drive, enable recovery access and open **Fluid Labs → Games → Add game** while the printer is idle. Select the folder. If it is not detected, check adapter support before proceeding. Keep the drive connected. Never run the game during a print.
+## Launch from Fluid Games
+
+Once the compatible firmware and profile are installed, leave the printer idle, enable SSH recovery and connect a controller and the USB drive.
+
+1. Open **Fluid Labs → Games → Add game**.
+2. Select **GTA Vice City**, the folder containing `fluid-game.json`, then **Use this folder**.
+3. Choose **Play from USB** to keep game data on the drive, or **Copy to printer** to install a local copy. Keep the drive connected until the copy completes or the USB session ends. Local installation requires space for the whole package plus 1 GiB free.
+4. Select **GTA Vice City** in the library. Keep the printer idle until Fluid returns.
+
+The adapter keeps saves in `/userdata/fluid-games/saves/pkg-gtavc`. Copying a package does not overwrite an existing local installation.
+
+### If the game does not appear
+
+- Check that the selected folder contains the manifest, `bin/`, `engine/`, `lib/` and `game/`. Selecting the inner `game/` folder will not work.
+- The printer must have a trusted profile for this exact build. Keep `fluid-game.json` byte-for-byte identical, including line endings. A rebuilt engine or changed library needs updated checksums in the printer profile.
+- The adapter verifies the launcher, engine and libraries before starting them from local staging. A profile copied onto the USB drive cannot authorize a build. Never run the game as root.
 
 ## Building the runtime
 
@@ -54,7 +70,11 @@ This recipe requires access to the Fluid frame transport. The firmware source an
 - Run **bash build-engine.sh** from the kit directory. Compile **display.c** as **libU1present.so** with the Fluid EGL output, frame bridge, GPU producer and IPC sources. Stage this and the ARM64 shared libraries listed in **fluid-game.json** in **runtime/lib/**. The U1 supplies Mali and EGL.
 - The supervisor must provide private saves, the game and runtime paths, audio selection and frame descriptors. It must check printer idle state, run unprivileged and restore Fluid on exit. Never run the game as root.
 
-## What we measured
+## Portable adapter test
+
+On 26 December 2026, we launched this build from local storage through the shared adapter with audio muted. The physical LCD receiver counted **988 frames** during the startup test. Fluid returned after a timed stop. This test covered startup and recovery. The physical USB drive, on-screen install flow and controller exit still need an end-to-end test.
+
+## What we measured during gameplay
 
 The LCD receiver counted frames from roughly seconds 40–80 of a 95-second run with movement and stops. A virtual SDL controller drove the test. The printer rendered locally. No PC streaming or firmware flashing was involved. Fluid returned after the timed stop.
 
