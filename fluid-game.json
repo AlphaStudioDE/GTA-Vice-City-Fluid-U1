@@ -1,0 +1,17 @@
+{
+  "format": "u1-game",
+  "version": 1,
+  "id": "gtavc",
+  "title": "GTA Vice City",
+  "entry": "bin/game",
+  "runtime": [
+    "engine/reVC",
+    "lib/libbsd.so.0",
+    "lib/libmd.so.0",
+    "lib/libmpg123.so.0",
+    "lib/libopenal.so.1",
+    "lib/libSDL2-2.0.so.0",
+    "lib/libsndio.so.7",
+    "lib/libU1present.so"
+  ]
+}

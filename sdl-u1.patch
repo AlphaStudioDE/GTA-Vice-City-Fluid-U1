@@ -1,0 +1,70 @@
+diff --git a/src/video/offscreen/SDL_offscreenopengles.c b/src/video/offscreen/SDL_offscreenopengles.c
+index 95413d7..b53e221 100644
+--- a/src/video/offscreen/SDL_offscreenopengles.c
++++ b/src/video/offscreen/SDL_offscreenopengles.c
+@@ -30,22 +30,9 @@
+ 
+ int OFFSCREEN_GLES_LoadLibrary(_THIS, const char *path)
+ {
+-    int ret = SDL_EGL_LoadLibraryOnly(_this, path);
+-    if (ret != 0) {
+-        return ret;
+-    }
+-
+-    /* driver_loaded gets incremented by SDL_GL_LoadLibrary when we return,
+-       but SDL_EGL_InitializeOffscreen checks that we're loaded before then,
+-       so temporarily bump it since we know that LoadLibraryOnly succeeded. */
+-
+-    _this->gl_config.driver_loaded++;
+-    ret = SDL_EGL_InitializeOffscreen(_this, 0);
+-    _this->gl_config.driver_loaded--;
+-    if (ret != 0) {
+-        return ret;
+-    }
+-
++    int ret = SDL_EGL_LoadLibrary(_this, path, EGL_DEFAULT_DISPLAY, 0);
++    if (ret != 0) return ret;
++    _this->egl_data->is_offscreen = SDL_TRUE;
+     ret = SDL_EGL_ChooseConfig(_this);
+     if (ret != 0) {
+         return ret;
+@@ -74,10 +61,22 @@ int OFFSCREEN_GLES_MakeCurrent(_THIS, SDL_Window *window, SDL_GLContext context)
+     }
+ }
+ 
++#include "SDL_loadso.h"
++#include "SDL_log.h"
++#include <stdlib.h>
+ int OFFSCREEN_GLES_SwapWindow(_THIS, SDL_Window *window)
+ {
+     OFFSCREEN_Window *offscreen_wind = window->driverdata;
+ 
++    if (SDL_getenv("DOOM_U1_DATA_FD")) {
++        static void (*present)(int,int);
++        if (!present) {
++            void *lib = SDL_LoadObject("libU1present.so");
++            if (lib) present = (void (*)(int,int))SDL_LoadFunction(lib, "u1_present");
++            if (!present) { SDL_Log("U1 bridge: %s", SDL_GetError()); exit(70); }
++        }
++        present(window->w,window->h);
++    }
+     return SDL_EGL_SwapBuffers(_this, offscreen_wind->egl_surface);
+ }
+ 
+diff --git a/src/video/offscreen/SDL_offscreenvideo.c b/src/video/offscreen/SDL_offscreenvideo.c
+index d9e31e5..bc6d0a0 100644
+--- a/src/video/offscreen/SDL_offscreenvideo.c
++++ b/src/video/offscreen/SDL_offscreenvideo.c
+@@ -105,9 +105,9 @@ int OFFSCREEN_VideoInit(_THIS)
+ 
+     /* Use a fake 32-bpp desktop mode */
+     mode.format = SDL_PIXELFORMAT_RGB888;
+-    mode.w = 1024;
+-    mode.h = 768;
+-    mode.refresh_rate = 0;
++    mode.w = 480;
++    mode.h = 320;
++    mode.refresh_rate = 45;
+     mode.driverdata = NULL;
+     if (SDL_AddBasicVideoDisplay(&mode) < 0) {
+         return -1;

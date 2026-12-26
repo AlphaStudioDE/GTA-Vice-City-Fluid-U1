@@ -1,0 +1,15 @@
+diff --git a/alc/alu.cpp b/alc/alu.cpp
+index e9ad68b..85de490 100644
+--- a/alc/alu.cpp
++++ b/alc/alu.cpp
+@@ -2138,6 +2138,10 @@ void DeviceBase::renderSamples(void *outBuffer, const uint numSamples, const siz
+ 
+         if(outBuffer) LIKELY
+         {
++            // U1 test build: limit final interleaved output independently of game settings.
++            for(auto &line : RealOut.Buffer)
++                for(uint k=0;k<samplesToDo;++k)
++                    line[k]=std::isfinite(line[k]) ? clampf(line[k],-1.0f,1.0f)*0.03f : 0.0f;
+             /* Finally, interleave and convert samples, writing to the device's
+              * output buffer.
+              */

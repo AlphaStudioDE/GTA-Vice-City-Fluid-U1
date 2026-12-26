@@ -1,0 +1,7 @@
+if(NOT TARGET glfw)
+find_package(SDL2 REQUIRED)
+add_library(glfw STATIC "${CMAKE_CURRENT_LIST_DIR}/u1.c")
+target_include_directories(glfw PUBLIC "${CMAKE_CURRENT_LIST_DIR}")
+target_compile_definitions(glfw PUBLIC GLFW_INCLUDE_NONE)
+target_link_libraries(glfw PUBLIC SDL2::SDL2)
+endif()
