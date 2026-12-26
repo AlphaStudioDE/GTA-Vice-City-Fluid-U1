@@ -9,6 +9,8 @@ Vice City came closest to filling every refresh of the U1’s 45 Hz screen. Of t
 > **Hardware tested · Fluid Games integration in development**
 > We launched GTA Vice City on a physical Snapmaker U1 with the shared portable adapter. The public kit contains the launcher, patches and packaging tools. You still need a compatible ARM64 engine, the original game data and a Fluid build with the adapter and the matching `gtavc` profile. Stock Fluid 1.0.17 lacks this integration.
 
+**[Developer kit · v0.1.0-lab](https://github.com/AlphaStudioDE/GTA-Vice-City-Fluid-U1/releases/download/v0.1.0-lab/GTA-Vice-City-Fluid-U1-developer-kit-r4.zip)** · [Verify the download and check compatibility](LAUNCH-CHECK.md)
+
 ## Bring your own game
 
 Use the **classic Windows PC version** of GTA Vice City. We tested the Rockstar Games installation. The Definitive Edition uses different files. No Rockstar game files are included.
