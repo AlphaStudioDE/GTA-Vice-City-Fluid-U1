@@ -1,0 +1,11 @@
+{
+  "bin/game": "3c04d77ff150c132bccdd8f9fff6449b806789e3649533ce371fde8f8fa3471c",
+  "engine/reVC": "a803923bfa9e2136186f817287c8cf967824bbec9924e5d24642ee15c33920ef",
+  "lib/libSDL2-2.0.so.0": "8aee59a4088be12ad1f6ac4617641a73d0d4c6076fde95041f1cc3ab49361937",
+  "lib/libU1present.so": "e73ca0e76877ba05685c0638de242e0cbf608c3416ca5404ff6f2cc91935a69b",
+  "lib/libbsd.so.0": "24f2bb08fed31a04a80f4d0d0145f4cc5f42543af07a364b1fafdd3d2dcbe137",
+  "lib/libmd.so.0": "be8d151f2f06935db812859f575ec818af7fd93eaab0ec4e7dae9e5ad7ca38bb",
+  "lib/libmpg123.so.0": "baa2f9293279475fc072cce39aed982f1d5bdd1ddedeb86ac85b10966a7db160",
+  "lib/libopenal.so.1": "c8aa3366cbcb230b4ab8f99033f6017ac14da0e05e9c1e54b5191151d40122e7",
+  "lib/libsndio.so.7": "1dc7015db86b9bf122384c7e9799d6980c02ff7ed8173bd9c5a62680bdd06e47"
+}

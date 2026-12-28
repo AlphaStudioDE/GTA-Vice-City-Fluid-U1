@@ -13,5 +13,6 @@
     "lib/libSDL2-2.0.so.0",
     "lib/libsndio.so.7",
     "lib/libU1present.so"
-  ]
+  ],
+  "audio": "shared"
 }

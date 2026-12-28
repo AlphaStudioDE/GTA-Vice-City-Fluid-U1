@@ -22,10 +22,10 @@ int main(void){
  setenv("GTASA_USER_DIR",save,1);setenv("GTASA_RENDERER","gles2",1);setenv("GTASA_PORT_SELECT","skip",1);
  setenv("GTASA_PORT_NO_MESSAGE_BOX","1",1);setenv("XDG_DATA_HOME",save,1);
  setenv("SDL_AUDIODRIVER","dummy",1);
- if(card&&*card&&strspn(card,"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_")==strlen(card)){
+ if(getenv("ALSA_CONFIG_PATH")&&card&&*card&&strspn(card,"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_")==strlen(card)){
  path(file,"%s/u1-audio.conf",save);
  int fd=open(file,O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW,0600);if(fd<0)return 2;
- int n=dprintf(fd,"[general]\ndrivers=alsa\nchannels=stereo\nfrequency=48000\nsample-type=int16\n[alsa]\ndevice=plughw:CARD=%s,DEV=0\nmmap=false\n",card);
+ int n=dprintf(fd,"[general]\ndrivers=alsa\nchannels=stereo\nfrequency=48000\nsample-type=int16\n[alsa]\ndevice=default\nmmap=false\n");
  if(close(fd)||n<=0)return 2;
  setenv("ALSOFT_CONF",file,1);setenv("ALSOFT_DRIVERS","alsa",1);
  }else setenv("ALSOFT_DRIVERS","null",1);
