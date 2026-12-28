@@ -1,5 +1,6 @@
-"""Prepare a private Fluid U1 folder from a classic PC installation and a trusted ARM64 build."""
+"""Prepare a private FluidU1 folder from a classic PC installation and a trusted ARM64 build."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -36,6 +37,7 @@ if out.exists() or any(out.is_relative_to(x.resolve()) for x in (root, args.runt
 if not sa and not (args.overlay / 'gamecontrollerdb.txt').is_file():
     parser.error('Expected the matching gamefiles folder.')
 members = [manifest['entry'], *manifest['runtime']]
+expected = json.loads((HERE / 'runtime-sha256.json').read_bytes())
 size = 0
 for name in members:
     src = args.runtime / name
@@ -46,6 +48,12 @@ for name in members:
     if hdr[:6] != b'\x7fELF\x02\x01' or hdr[18:] != b'\xb7\x00':
         parser.error('Expected Linux ARM64 ELF: ' + name)
     size += src.stat().st_size
+    with src.open('rb') as binary:
+        digest = hashlib.sha256()
+        for block in iter(lambda: binary.read(1024 * 1024), b''):
+            digest.update(block)
+    if digest.hexdigest() != expected[name]:
+        parser.error('Runtime does not match the reviewed R5 profile: ' + name)
 if size > 128*1024**2:
     parser.error('Runtime exceeds the portable adapter limit.')
 out.mkdir(parents=True)
