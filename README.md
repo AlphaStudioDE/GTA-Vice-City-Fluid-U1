@@ -13,7 +13,7 @@ Vice City came closest to filling every refresh of the U1’s 45 Hz screen. Of t
 
 ## R5 · Display and audio
 
-Use this branch with the matching FluidU1 Games R5 profile. The adapter corrects the vertical orientation on the built-in panel. The game opens at the main menu and waits for you to start.
+This branch targets the FluidU1 Games R5 profile in the upcoming FluidU1 1.1.0 release. The adapter corrects the vertical orientation on the built-in panel. The game opens at the main menu and waits for you to start.
 
 Choose the speaker and volume in **FluidU1 Audio** before launching. Auto skips the DualSense audio interface and USB video adapters. An explicit selection takes priority. If the selected device is disconnected or the service is unavailable, the game starts silently. Relaunch the game to apply changes.
 
