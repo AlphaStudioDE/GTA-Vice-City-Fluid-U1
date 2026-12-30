@@ -1,7 +1,7 @@
 # GTA Vice City · FluidU1
 
 > **FluidU1 1.3.8 · Compatibility check**  
-> The R5 manifest in this repository matches the 1.3.8 profile. Use the classic game data and a matching ARM64 engine. The R4 download below is a separate kit. This check covers the manifest only. Earlier gameplay results were measured on previous builds. We have not run this package on a printer with 1.3.8 yet.
+> The R5 manifest in this repository matches the 1.3.8 profile. Use the classic game data and a matching ARM64 engine. The R4 download below is a separate kit. We also verified the checksums of the launcher, engine and libraries in our local R5 set. A fresh launcher build produced a different checksum. Check your exact files against the target profile before installing. Earlier gameplay results were measured on previous builds. We have not run this package on a printer with 1.3.8 yet.
 
 Vice City came closest to filling every refresh of the U1’s 45 Hz screen. Of the three games we tried, this was the smoothest on our test route.
 
